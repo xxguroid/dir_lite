@@ -307,9 +307,10 @@ const filmLink = title =>
 const copyBtn = () =>
 `<button class="copy-btn" onclick="copySection(this)">📋 Копировать</button>`;
 function copySection(btn) {
-const card = btn.closest('.card');
-if (!card) return;
-const text = card.innerText;
+// Ищем контейнер вывода (out-film, out-director, out-combo, out-timeline, out-awards, out-stats)
+const container = btn.closest('[id^="out-"]');
+if (!container) return;
+const text = container.innerText;
 navigator.clipboard.writeText(text).then(() => {
 btn.textContent = '✅ Скопировано';
 setTimeout(() => btn.textContent = '📋 Копировать', 1500);
