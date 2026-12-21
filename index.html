@@ -53,7 +53,7 @@ details[open] summary{margin-bottom:16px}
 .composer-link{color:var(--green);text-decoration-color:rgba(3,218,198,.5)}
 .composer-link:hover{text-decoration-color:var(--green)}
 /* В режиме композитора ссылки на режиссёров красим в зелёный —
-   симметрично тому, как ссылки на композиторов зелёные в режиме режиссёра. */
+симметрично тому, как ссылки на композиторов зелёные в режиме режиссёра. */
 #out-composer .director-link{color:var(--green);text-decoration-color:rgba(3,218,198,.5)}
 #out-composer .director-link:hover{text-decoration-color:var(--green)}
 .breadcrumb{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1a1a1a;border-radius:6px;margin-bottom:12px;font-size:.88em;border:1px solid var(--border)}
@@ -165,12 +165,19 @@ grid-column: span 3;
 .container > .tabs .tab:nth-child(n+5) {
 grid-column: span 4;
 }
-.container > .tab-content {
+/* ВАЖНО: селектор .card.filters-block (специфичность 3 класса) перебивает
+обычное .container > .card (2 класса) независимо от порядка в файле. */
+.container > .card.filters-block {
 order: 4;
+margin-top: 0;
+margin-bottom: 8px;
+}
+.container > .tab-content {
+order: 5;
 width: 100%;
 }
 .container > .card {
-order: 5;
+order: 6;
 margin-top: 8px;
 margin-bottom: 8px;
 }
@@ -239,7 +246,7 @@ details[open] summary { margin-bottom: 8px; }
 <button class="tab" data-tab="awards">🏆 Награды</button>
 <button class="tab" data-tab="stats">📈 Статистика</button>
 </div>
-<div class="card">
+<div class="card filters-block">
 <details>
 <summary>⚙️ Общие фильтры (применяются ко всем режимам и переходам)</summary>
 <div class="grid">
