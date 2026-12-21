@@ -6,6 +6,9 @@ Copyright (c) 2026 xxguroid. Все права защищены (All Rights Rese
 -->
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>🎬 Анализатор фильмов</title>
 <style>
@@ -49,12 +52,16 @@ details[open] summary{margin-bottom:16px}
 .link:hover{text-decoration-style:solid;text-decoration-color:var(--accent);filter:brightness(1.2)}
 .composer-link{color:var(--green);text-decoration-color:rgba(3,218,198,.5)}
 .composer-link:hover{text-decoration-color:var(--green)}
+/* В режиме композитора ссылки на режиссёров красим в зелёный —
+   симметрично тому, как ссылки на композиторов зелёные в режиме режиссёра. */
+#out-composer .director-link{color:var(--green);text-decoration-color:rgba(3,218,198,.5)}
+#out-composer .director-link:hover{text-decoration-color:var(--green)}
 .breadcrumb{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1a1a1a;border-radius:6px;margin-bottom:12px;font-size:.88em;border:1px solid var(--border)}
 .breadcrumb.hidden{display:none}
 .breadcrumb .path{color:var(--gray);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:monospace}
 .breadcrumb .path b{color:var(--text);font-weight:normal}
-.btn-back{background:var(--accent);color:#000;padding:6px 14px;font-size:.9em}
-.btn-clear{background:#333;color:var(--gray);padding:6px 12px;font-size:.85em}
+.btn-back{background:var(--yellow);color:#000;padding:6px 14px;font-size:.9em;border:none;font-weight:bold}
+.btn-clear{background:#333;color:var(--gray);padding:6px 12px;font-size:.85em;border:1px solid #444}
 .film-card{background:var(--card);padding:16px;border-radius:8px;margin-bottom:16px;border-left:4px solid var(--accent)}
 .film-title{font-size:1.15em;color:var(--accent);margin-bottom:8px}
 .film-title .top-star,.director-name .top-star,.record-title .top-star{color:var(--yellow)}
@@ -117,96 +124,101 @@ details[open] summary{margin-bottom:16px}
 .copy-btn:hover{background:#444;border-color:var(--accent)}
 .stat-link { color: var(--accent); cursor: pointer; text-decoration: underline dotted; text-decoration-color: rgba(187,134,252,.5); transition: all .15s; }
 .stat-link:hover { text-decoration-style: solid; text-decoration-color: var(--accent); filter: brightness(1.2); }
-
 @media (max-width: 600px) {
-  html, body { height: auto; }
-  body {
-    overflow-x: hidden;
-    -webkit-tap-highlight-color: transparent;
-    padding: 8px;
-    padding-left: calc(8px + env(safe-area-inset-left, 0px));
-    padding-right: calc(8px + env(safe-area-inset-right, 0px));
-    padding-top: calc(8px + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-  }
-  .container {
-    display: flex;
-    flex-direction: column;
-    max-width: 100%;
-  }
-  .container > h1 {
-    order: 1;
-    font-size: 1.15rem;
-    margin-bottom: 8px;
-  }
-  .container > .breadcrumb {
-    order: 2;
-    margin-bottom: 6px;
-    padding: 4px 6px;
-    font-size: 0.78rem;
-    gap: 4px;
-  }
-  .container > .tabs {
-    order: 3;
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    gap: 4px;
-    margin-bottom: 8px;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-  .container > .tabs::-webkit-scrollbar { display: none; }
-  .container > .tab-content {
-    order: 4;
-    width: 100%;
-  }
-  .container > .card {
-    order: 5;
-    margin-top: 8px;
-    margin-bottom: 8px;
-  }
-  .tab {
-    flex: 0 0 auto;
-    padding: 6px 10px;
-    font-size: 0.82rem;
-    white-space: nowrap;
-  }
-  .card { padding: 10px; margin-bottom: 8px; }
-  .input-row {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 6px;
-    align-items: stretch;
-  }
-  .input-row input {
-    flex: 1 1 auto;
-    min-width: 0;
-    width: auto;
-  }
-  .input-row .btn {
-    flex: 0 0 auto;
-    margin: 0;
-    white-space: nowrap;
-  }
-  .grid { grid-template-columns: 1fr; gap: 8px; }
-  label { font-size: 0.78rem; margin-bottom: 2px; }
-  input, select, textarea { font-size: 16px; padding: 7px 8px; }
-  input[type=checkbox] { width: 20px; height: 20px; }
-  .checkbox-label { font-size: 0.9rem; gap: 8px; }
-  .btn { padding: 8px 12px; font-size: 0.88rem; }
-  .btn-back, .btn-clear { padding: 4px 8px; font-size: 0.82rem; }
-  .breadcrumb .path { font-size: 0.75rem; }
-  details summary { font-size: 0.9rem; margin-bottom: 6px; }
-  details[open] summary { margin-bottom: 8px; }
-  .sort-hint { font-size: 0.75rem; }
-  .stats-grid { grid-template-columns: 1fr; gap: 8px; }
-  .bar-row .bl { font-size: 0.8em; }
-  .bar-row .bt { width: 48px; }
-  .bar-row .bn { width: 36px; }
-  .tl-table th:first-child { min-width: 140px; }
-  .timeline-wrap { padding: 6px; }
+html, body { height: auto; }
+body {
+overflow-x: hidden;
+-webkit-tap-highlight-color: transparent;
+padding: 8px;
+padding-left: calc(8px + env(safe-area-inset-left, 0px));
+padding-right: calc(8px + env(safe-area-inset-right, 0px));
+padding-top: calc(8px + env(safe-area-inset-top, 0px));
+padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+}
+.container {
+display: flex;
+flex-direction: column;
+max-width: 100%;
+}
+.container > h1 {
+order: 1;
+font-size: 1.15rem;
+margin-bottom: 6px;
+}
+.container > .breadcrumb {
+order: 2;
+margin-bottom: 6px;
+padding: 4px 6px;
+font-size: 0.78rem;
+gap: 4px;
+}
+.container > .tabs {
+order: 3;
+display: grid;
+grid-template-columns: repeat(12, 1fr);
+gap: 4px;
+margin-bottom: 8px;
+}
+.container > .tabs .tab:nth-child(-n+4) {
+grid-column: span 3;
+}
+.container > .tabs .tab:nth-child(n+5) {
+grid-column: span 4;
+}
+.container > .tab-content {
+order: 4;
+width: 100%;
+}
+.container > .card {
+order: 5;
+margin-top: 8px;
+margin-bottom: 8px;
+}
+.tab {
+padding: 6px 4px;
+font-size: 0.76rem;
+white-space: nowrap;
+text-align: center;
+overflow: hidden;
+text-overflow: ellipsis;
+min-width: 0;
+}
+.card { padding: 10px; margin-bottom: 8px; }
+.input-row {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+align-items: stretch;
+}
+.input-row input {
+flex: 1 1 100%;
+width: 100%;
+min-width: 0;
+}
+.input-row .btn {
+flex: 1 1 0;
+margin: 0;
+white-space: nowrap;
+text-align: center;
+}
+.grid { grid-template-columns: 1fr; gap: 8px; }
+label { font-size: 0.78rem; margin-bottom: 2px; }
+input, select, textarea { font-size: 16px; padding: 7px 8px; }
+input[type=checkbox] { width: 20px; height: 20px; }
+.checkbox-label { font-size: 0.9rem; gap: 8px; }
+.btn { padding: 8px 12px; font-size: 0.88rem; }
+.btn-back { padding: 4px 9px; font-size: 0.82rem; }
+.btn-clear { padding: 4px 8px; font-size: 0.82rem; }
+.breadcrumb .path { font-size: 0.75rem; }
+details summary { font-size: 0.9rem; margin-bottom: 6px; }
+details[open] summary { margin-bottom: 8px; }
+.sort-hint { font-size: 0.75rem; }
+.stats-grid { grid-template-columns: 1fr; gap: 8px; }
+.bar-row .bl { font-size: 0.8em; }
+.bar-row .bt { width: 48px; }
+.bar-row .bn { width: 36px; }
+.tl-table th:first-child { min-width: 140px; }
+.timeline-wrap { padding: 6px; }
 }
 </style>
 </head>
@@ -1067,7 +1079,7 @@ const studios = [...new Set(f.recs.map(r => (r.st || '').trim()).filter(Boolean)
 const formats = [...new Set(f.recs.map(r => (r.f || '').trim()).filter(Boolean))];
 let html = `<span class="record-year">${escHtml(f.year || '?')}</span> <span class="record-title">${f.title ? filmLink(f.title) : '(без названия)'}</span>`;
 if (directors.length) {
-html += ` <span class="record-role">реж. ${directors.map(dirLink).join(', ')}</span>`;
+html += `<div class="record-note">🎬 Реж.: ${directors.map(dirLink).join(', ')}</div>`;
 }
 const meta = [];
 if (studios.length) meta.push('Студия: ' + studios.map(escHtml).join(', '));
